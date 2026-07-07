@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Help Portal - AI Smartphone Support</title>
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <header>
+    <a href="/index.html" class="logo">
+      <i class="fa-solid fa-robot"></i>
+      <span>MobileSupport AI</span>
+    </a>
+    <div class="nav-links">
+      <a href="/customer.html" class="nav-btn active"><i class="fa-solid fa-headset"></i> Customer Portal</a>
+      <a href="/login.html" class="nav-btn"><i class="fa-solid fa-lock"></i> Admin Access</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="portal-layout">
+      
+      <!-- Expanded Customer Support Sidebar -->
+      <aside class="portal-sidebar" aria-label="Support Metadata">
+        <h2 class="sidebar-header">Support Session Details</h2>
+        
+        <!-- Session ID -->
+        <div class="sidebar-row">
+          <span class="sidebar-label">Session ID</span>
+          <span class="sidebar-value">
+            <span id="sessionVal" style="font-family: monospace; font-size: 0.8rem;">Initializing...</span>
+            <button class="copy-btn" onclick="copyId('sessionVal', 'Session ID')" title="Copy Session ID" aria-label="Copy Session ID">
+              <i class="fa-regular fa-copy"></i>
+            </button>
+          </span>
+        </div>
+
+        <!-- Ticket ID -->
+        <div class="sidebar-row" id="ticketIdRow" style="display: none;">
+          <span class="sidebar-label">Ticket ID</span>
+          <span class="sidebar-value">
+            <span id="ticketIdVal" style="font-weight: 700; color: var(--primary-color);">N/A</span>
+            <button class="copy-btn" onclick="copyId('ticketIdVal', 'Ticket ID')" title="Copy Ticket ID" aria-label="Copy Ticket ID">
+              <i class="fa-regular fa-copy"></i>
+            </button>
+          </span>
+        </div>
+
+        <!-- Current Issue Category -->
+        <div class="sidebar-row">
+          <span class="sidebar-label">Active Issue</span>
+          <span class="sidebar-value" id="currentIssueVal" style="font-weight: 500;">General Help</span>
+        </div>
+
+        <!-- Current Agent Assignee -->
+        <div class="sidebar-row">
+          <span class="sidebar-label">Active Support Agent</span>
+          <span class="sidebar-value" id="activeAgentVal">AI Virtual Assistant</span>
+        </div>
+
+        <!-- Voice Mode Status -->
+        <div class="sidebar-row">
+          <span class="sidebar-label">Voice Mode</span>
+          <span class="sidebar-value">
+            <span id="voiceModeVal" class="badge" style="background-color: var(--bg-accent); color: var(--text-secondary);">OFF</span>
+          </span>
+        </div>
+
+        <!-- Ticket Workflow Status -->
+        <div class="sidebar-row">
+          <span class="sidebar-label">Ticket Status</span>
+          <span class="sidebar-value">
+            <span id="workflowStatus" class="badge badge-status-active">Active</span>
+          </span>
+        </div>
+
+        <!-- Ticket Priority -->
+        <div class="sidebar-row" id="priorityRow" style="display: none;">
+          <span class="sidebar-label">Ticket Priority</span>
+          <span class="sidebar-value">
+            <span id="priorityVal" class="badge badge-prio-low">Low</span>
+          </span>
+        </div>
+
+        <!-- Customer Sentiment -->
+        <div class="sidebar-row" id="sentimentRow" style="display: none;">
+          <span class="sidebar-label">Sentiment</span>
+          <span class="sidebar-value">
+            <span id="sentimentVal" class="badge" style="background-color: var(--bg-accent); color: var(--text-secondary);">Neutral</span>
+          </span>
+        </div>
+
+        <!-- Last Updated Time -->
+        <div class="sidebar-row">
+          <span class="sidebar-label">Last Synchronized</span>
+          <span class="sidebar-value" id="lastUpdatedVal" style="font-size: 0.8rem; color: var(--text-secondary);">Never</span>
+        </div>
+
+        <!-- Action Button to force session reset -->
+        <button onclick="confirmResetSession()" class="btn btn-secondary" style="width: 100%; margin-top: auto; justify-content: center; padding: 0.6rem; font-size: 0.85rem;">
+          <i class="fa-solid fa-arrows-rotate"></i> Reset Conversation
+        </button>
+      </aside>
+
+      <!-- Customer Support Chat Window -->
+      <section class="portal-chat" aria-label="Conversation window">
+        <div class="chat-header">
+          <div style="display: flex; align-items: center; gap: 0.75rem;">
+            <div class="avatar" style="background: var(--primary-light); color: var(--primary-color); font-size: 1.1rem; border-color: var(--primary-color);">
+              <i class="fa-solid fa-headset"></i>
+            </div>
+            <div style="display: flex; flex-direction: column;">
+              <span style="font-weight: 600; font-size: 1.05rem;">Virtual Support Assistant</span>
+              <span style="font-size: 0.75rem; color: var(--status-resolved);" id="connectionStatus"><i class="fa-solid fa-circle" style="font-size: 0.5rem; margin-right: 0.25rem;"></i> System Connected</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Conversation History Area -->
+        <div class="chat-history" id="chatFeed">
+          <!-- Loading Skeletons for Chat Loader (Shown only on initial load) -->
+          <div id="chatSkeleton" style="display: none; flex-direction: column; gap: 1rem; width: 100%;">
+            <div class="chat-msg assistant">
+              <div class="avatar skeleton" style="width:36px; height:36px;"></div>
+              <div class="msg-content-wrapper" style="width: 50%;">
+                <div class="skeleton skeleton-text"></div>
+                <div class="skeleton skeleton-text short"></div>
+              </div>
+            </div>
+            <div class="chat-msg user" style="align-self: flex-end;">
+              <div class="msg-content-wrapper" style="width: 40%; align-items: flex-end;">
+                <div class="skeleton skeleton-text"></div>
+              </div>
+              <div class="avatar skeleton" style="width:36px; height:36px;"></div>
+            </div>
+          </div>
+
+          <!-- Welcome Message -->
+          <div class="chat-msg assistant">
+            <div class="avatar"><i class="fa-solid fa-robot"></i></div>
+            <div class="msg-content-wrapper">
+              <div class="chat-msg-bubble">
+                Hello! I am your AI Smartphone Support assistant. How can I help you today?<br><br>
+                Choose a topic or describe your problem, e.g.:
+                <ul>
+                  <li>Battery draining too quickly / overheating</li>
+                  <li>Device charging slowly or not charging</li>
+                  <li>Camera showing black screen or blurry images</li>
+                  <li>Wi-Fi dropping frequently or slow speeds</li>
+                  <li>Bluetooth device pairing issues</li>
+                  <li>Software updates failing or boot loops</li>
+                </ul>
+              </div>
+              <div class="chat-msg-time">Just now</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Animated Typing Bouncing dots -->
+        <div class="typing-indicator" id="typingIndicator">
+          <div class="typing-dot"></div>
+          <div class="typing-dot"></div>
+          <div class="typing-dot"></div>
+        </div>
+
+        <!-- Input control panel bar -->
+        <div class="chat-input-container">
+          <input type="text" id="chatInput" placeholder="Describe your smartphone issue here..." onkeypress="handleKeyPress(event)" aria-label="Chat Message Input">
+          
+          <!-- Microphone Voice record button -->
+          <button id="recordBtn" class="action-circle-btn record-btn" onclick="toggleSpeechRecording()" title="Record Speech Input" aria-label="Record Speech Input">
+            <i class="fa-solid fa-microphone"></i>
+          </button>
+          
+          <!-- Message Submit button -->
+          <button class="action-circle-btn send-btn" onclick="sendTextMessage()" title="Send Message" aria-label="Send Message">
+            <i class="fa-solid fa-paper-plane"></i>
+          </button>
+        </div>
+
+        <!-- Loader overlay showing voice uploading states -->
+        <div class="loading-overlay" id="voiceLoadingOverlay">
+          <div class="spinner"></div>
+          <p style="font-weight: 500; color: var(--text-secondary); font-size: 0.95rem;">Transcribing Speech audio file...</p>
+        </div>
+
+      </section>
+    </div>
+  </main>
+
+  <!-- Hidden HTML5 Audio player for response readbacks -->
+  <audio id="audioPlayer" style="display: none;"></audio>
+
+  <!-- Custom Alert Modals Overlays -->
+  <div class="modal-overlay" id="customModal">
+    <div class="modal-card glass-panel">
+      <h2 id="modalTitle" style="font-size: 1.3rem; font-weight: 700; color: var(--text-primary);">Confirmation</h2>
+      <p id="modalBody" style="color: var(--text-secondary); font-size: 0.95rem; line-height: 1.5;">Are you sure you want to perform this action?</p>
+      <div class="modal-buttons">
+        <button id="modalConfirmBtn" class="btn btn-primary" style="padding: 0.5rem 1.5rem;">Confirm</button>
+        <button id="modalCancelBtn" class="btn btn-secondary" style="padding: 0.5rem 1.5rem;">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal overlay: Customer Satisfaction Survey rating -->
+  <div class="modal-overlay" id="feedbackOverlay">
+    <div class="modal-card glass-panel" style="max-width: 440px;">
+      <h2 style="font-size: 1.4rem; font-weight: 700; color: var(--primary-color);">Rate Our Service</h2>
+      <p style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5;">
+        Your support ticket has been resolved! Please share your feedback to help us improve.
+      </p>
+
+      <div class="form-group" style="text-align: left; display: flex; flex-direction: column; gap: 0.5rem;">
+        <label style="font-size: 0.85rem; font-weight: 600; color: var(--text-secondary);">Was your smartphone issue resolved?</label>
+        <div style="display: flex; gap: 1rem;">
+          <button type="button" id="resolvedYes" class="btn btn-secondary" style="flex: 1; justify-content: center; padding: 0.6rem;" onclick="setIssueResolved(true)">
+            <i class="fa-solid fa-circle-check"></i> Yes
+          </button>
+          <button type="button" id="resolvedNo" class="btn btn-secondary" style="flex: 1; justify-content: center; padding: 0.6rem;" onclick="setIssueResolved(false)">
+            <i class="fa-solid fa-circle-xmark"></i> No
+          </button>
+        </div>
+      </div>
+
+      <div class="form-group" style="text-align: left; display: flex; flex-direction: column; gap: 0.25rem;">
+        <label style="font-size: 0.85rem; font-weight: 600; color: var(--text-secondary);">Service Rating (1-5 Stars)</label>
+        <div class="feedback-stars" id="starContainer">
+          <span class="feedback-star" onclick="rateStars(1)">★</span>
+          <span class="feedback-star" onclick="rateStars(2)">★</span>
+          <span class="feedback-star" onclick="rateStars(3)">★</span>
+          <span class="feedback-star" onclick="rateStars(4)">★</span>
+          <span class="feedback-star" onclick="rateStars(5)">★</span>
+        </div>
+      </div>
+
+      <div class="form-group" style="text-align: left; display: flex; flex-direction: column; gap: 0.5rem;">
+        <label for="feedbackComments" style="font-size: 0.85rem; font-weight: 600; color: var(--text-secondary);">Additional Comments</label>
+        <textarea id="feedbackComments" style="width: 100%; height: 80px; background-color: var(--bg-body); border: 1px solid var(--accent-border); border-radius: var(--border-radius-md); padding: 0.6rem; color: var(--text-primary); font-family: inherit; font-size: 0.9rem; resize: none; outline: none;" placeholder="Explain your experience..."></textarea>
+      </div>
+
+      <button onclick="submitCustomerFeedback()" class="btn btn-primary" style="width: 100%; justify-content: center; padding: 0.75rem;">
+        <i class="fa-solid fa-paper-plane"></i> Submit Feedback
+      </button>
+    </div>
+  </div>
+
+  <!-- Notification Toasts Layer -->
+  <div id="toastContainer"></div>
+
+  <!-- Modular Scripts -->
+  <script src="/js/utils.js"></script>
+  <script src="/js/voice.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

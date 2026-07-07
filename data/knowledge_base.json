@@ -1,0 +1,512 @@
+[
+  {
+    "category": "battery",
+    "issue": "Battery drains quickly",
+    "symptoms": ["Battery percentage drops rapidly during normal use", "Phone does not last a full day on a single charge"],
+    "diagnostic_questions": [
+      "Which model of smartphone are you using?",
+      "Have you checked battery usage in Settings to see which apps are consuming the most power?",
+      "Is your screen brightness set to maximum or is background refresh enabled?"
+    ],
+    "troubleshooting_steps": [
+      "Lower screen brightness or enable Auto-Brightness.",
+      "Turn off Background App Refresh in Settings under general settings.",
+      "Enable Power Saving Mode / Low Power Mode.",
+      "Check settings for battery-heavy apps and restrict their background activity."
+    ],
+    "escalation_recommendation": "If the battery continues to drain quickly even in Low Power Mode with no heavy background apps, escalate for professional battery replacement or diagnostic testing."
+  },
+  {
+    "category": "battery",
+    "issue": "Battery overheating",
+    "symptoms": ["Phone feels very hot to the touch during use or charging", "High-temperature warning displays on screen"],
+    "diagnostic_questions": [
+      "Does the phone overheat only when charging, or also during normal usage?",
+      "Are you using the original charger and cable?",
+      "Are you using intensive apps (like games or video recording) while charging?"
+    ],
+    "troubleshooting_steps": [
+      "Stop using the phone immediately and unplug it if it is charging.",
+      "Remove any protective case to allow heat to dissipate.",
+      "Close all background apps and move the device to a cool, shaded environment.",
+      "Turn off GPS, Bluetooth, and cellular data temporarily to cool down the processor."
+    ],
+    "escalation_recommendation": "If the phone overheats during basic tasks or when idle and triggers temperature warnings, escalate immediately for hardware safety inspections."
+  },
+  {
+    "category": "battery",
+    "issue": "Battery not charging",
+    "symptoms": ["Battery level does not increase when plugged in", "No charging indicator icon shows on screen"],
+    "diagnostic_questions": [
+      "Are you using a wall adapter or charging from a computer USB port?",
+      "Is the charging port clear of lint, dust, or debris?",
+      "Have you tried a different charging block or cable?"
+    ],
+    "troubleshooting_steps": [
+      "Inspect and clean the charging port gently using a wooden toothpick or soft brush.",
+      "Test with another certified charging cable and power adapter.",
+      "Plug the charger directly into a verified working wall outlet.",
+      "Restart the device while connected to the charger."
+    ],
+    "escalation_recommendation": "If the phone fails to charge with multiple chargers and clean ports, escalate to diagnose port damage or battery controller failure."
+  },
+  {
+    "category": "battery",
+    "issue": "Battery health degradation",
+    "symptoms": ["Maximum battery capacity percentage is low (below 80%)", "Unexpected shutdowns when battery shows remaining charge"],
+    "diagnostic_questions": [
+      "What is the current 'Maximum Capacity' percentage shown in Settings under Battery Health?",
+      "How old is the device, and does it shut down unexpectedly?"
+    ],
+    "troubleshooting_steps": [
+      "Navigate to Settings > Battery > Battery Health to check capacity.",
+      "Enable Optimized Battery Charging to slow down aging.",
+      "Avoid exposing the device to extreme hot or cold temperatures.",
+      "Perform a full charge-discharge cycle to calibrate the battery sensor."
+    ],
+    "escalation_recommendation": "If battery health maximum capacity is below 80% or experiencing shutdown issues, escalate for a professional battery replacement."
+  },
+  {
+    "category": "charging",
+    "issue": "Slow charging",
+    "symptoms": ["Charging takes several hours to gain a small percentage", "Device says 'Charging slowly' on the lockscreen"],
+    "diagnostic_questions": [
+      "Are you using the charging brick that came with the phone or a third-party charger?",
+      "Are you using a fast-charging compatible adapter?",
+      "Is your phone's screen turned on or are apps running during charging?"
+    ],
+    "troubleshooting_steps": [
+      "Ensure you are using a high-wattage fast charger (18W+ depending on device specifications).",
+      "Switch to the original manufacturer's cable and adapter.",
+      "Turn off the screen and avoid using the phone while it charges.",
+      "Disable features like 'Slow Charge' if present in settings, or check for optimized charging limit constraints."
+    ],
+    "escalation_recommendation": "If fast charging fails to engage with appropriate chargers and cables, escalate to inspect the charging controller on the motherboard."
+  },
+  {
+    "category": "charging",
+    "issue": "Charging cable issue",
+    "symptoms": ["Charging connects and disconnects repeatedly when cable is wiggled", "Cable is visibly frayed or bent near the connectors"],
+    "diagnostic_questions": [
+      "Is the cable connector loose when plugged into the charging port?",
+      "Does the issue occur with any cable or only this specific one?"
+    ],
+    "troubleshooting_steps": [
+      "Examine the cable connector pins for wear or discoloration.",
+      "Try connecting the cable to a different USB port or adapter.",
+      "Gently clean the plug pins with a dry cloth.",
+      "Replace the damaged or frayed cable with an OEM-certified replacement."
+    ],
+    "escalation_recommendation": "If a brand new certified cable is still loose or disconnects, escalate for charging port replacement."
+  },
+  {
+    "category": "charging",
+    "issue": "Charger not detected",
+    "symptoms": ["Plugged-in charger triggers no response from phone", "Phone is completely dead and won't turn on or show charging indicator"],
+    "diagnostic_questions": [
+      "Does the charging port feel loose when you plug the cable in?",
+      "Have you checked if the power outlet is active (e.g. by plugging in a lamp)?"
+    ],
+    "troubleshooting_steps": [
+      "Clean any compacted lint out of the charging port.",
+      "Try a soft reset: hold the Power and Volume Down buttons for 10 seconds.",
+      "Verify the wall adapter works with another device.",
+      "Leave the phone plugged in for at least 30 minutes to see if a boot icon appears."
+    ],
+    "escalation_recommendation": "If the phone remains unresponsive after 30 minutes on a working charger, escalate immediately for device diagnostic inspection (motherboard/power IC)."
+  },
+  {
+    "category": "charging",
+    "issue": "Wireless charging not working",
+    "symptoms": ["Device does not charge when placed on wireless charging pad", "Wireless charging starts but stops randomly"],
+    "diagnostic_questions": [
+      "Does your phone case contain metal or is it thicker than 5mm?",
+      "Is the phone aligned correctly on the center of the charging pad?"
+    ],
+    "troubleshooting_steps": [
+      "Remove the phone case and try placing the device directly on the charger pad.",
+      "Reposition the device to ensure the internal coils align perfectly.",
+      "Ensure the charging pad is connected to a sufficiently powerful wall adapter.",
+      "Restart the phone and check for software updates."
+    ],
+    "escalation_recommendation": "If wireless charging fails without a case on a verified Qi-compatible charger, escalate to check internal wireless charging coil integrity."
+  },
+  {
+    "category": "camera",
+    "issue": "Camera black screen",
+    "symptoms": ["Camera app opens but displays a blank black view", "Switching between front and rear cameras does not resolve the issue"],
+    "diagnostic_questions": [
+      "Does the black screen happen in the system camera app, third-party apps, or both?",
+      "Does the camera flash flashlight work from the quick settings panel?"
+    ],
+    "troubleshooting_steps": [
+      "Force close and reopen the camera app.",
+      "Restart your phone to refresh hardware drivers.",
+      "Clear the camera app cache and data from device App Settings.",
+      "Test if the camera works in a third-party app (like WhatsApp or Instagram)."
+    ],
+    "escalation_recommendation": "If the camera sensor displays black across all apps and the flashlight is unavailable, escalate for rear/front camera module replacement."
+  },
+  {
+    "category": "camera",
+    "issue": "Blurry camera images",
+    "symptoms": ["Camera fails to auto-focus", "Captured photos are blurry or out of focus", "Visible smudges on pictures"],
+    "diagnostic_questions": [
+      "Is there a protective film or case covering the camera lens?",
+      "Is the lens cover glass cracked, scratched, or dirty?"
+    ],
+    "troubleshooting_steps": [
+      "Wipe the camera lens gently with a clean microfiber cloth.",
+      "Remove any case or accessory that might block the focus sensors.",
+      "Tap the screen to manually trigger autofocus on a subject.",
+      "Clear camera settings to restore autofocus defaults."
+    ],
+    "escalation_recommendation": "If focus fails on clean, unblocked lens modules, escalate to check for optical image stabilization (OIS) or focus actuator failures."
+  },
+  {
+    "category": "camera",
+    "issue": "Flash not working",
+    "symptoms": ["Camera flash does not fire when taking pictures", "Flashlight option is grayed out in quick settings"],
+    "diagnostic_questions": [
+      "Is the battery level very low (below 15%)?",
+      "Is the phone currently running warm or hot?"
+    ],
+    "troubleshooting_steps": [
+      "Charge the phone battery to at least 20% (low battery disables flash).",
+      "Let the phone cool down if it has been running intensive tasks.",
+      "Disable the flashlight in quick settings before opening the camera app.",
+      "Reset the camera app preferences."
+    ],
+    "escalation_recommendation": "If the LED flash fails to work as a flashlight or in photos under cool, fully charged conditions, escalate for LED module service."
+  },
+  {
+    "category": "camera",
+    "issue": "Camera permission denied",
+    "symptoms": ["App displays an error 'Camera permission is required'", "App crashes instantly when attempting to access the camera"],
+    "diagnostic_questions": [
+      "Is this happening inside a specific app, or does it happen to all apps including the stock camera app?"
+    ],
+    "troubleshooting_steps": [
+      "Go to Settings > Apps / Privacy > App Permissions > Camera.",
+      "Ensure permissions are set to 'Allow while using the app' for the specific app.",
+      "Reset all App Preferences in settings.",
+      "Uninstall and reinstall the problematic application."
+    ],
+    "escalation_recommendation": "If permissions are fully allowed but apps continue to report permission errors, escalate for software diagnostics or factory reset assistance."
+  },
+  {
+    "category": "screen",
+    "issue": "Touch screen unresponsive",
+    "symptoms": ["Screen does not register taps, gestures, or swipes", "Touch inputs are laggy or register in the wrong place"],
+    "diagnostic_questions": [
+      "Do you have a plastic or glass screen protector installed?",
+      "Is the screen wet, dirty, or has it suffered physical impact?"
+    ],
+    "troubleshooting_steps": [
+      "Clean the screen using a dry microfiber cloth to remove moisture/grime.",
+      "Carefully peel off the screen protector to check if touch registers without it.",
+      "Perform a hard force restart using the physical keys (varies by model, usually Power + Volume Down).",
+      "Disconnect any charging cable as poorly shielded chargers can cause touch interference."
+    ],
+    "escalation_recommendation": "If the digitizer remains completely unresponsive after restart and protector removal, escalate for a screen replacement."
+  },
+  {
+    "category": "screen",
+    "issue": "Screen flickering",
+    "symptoms": ["Screen brightness fluctuates rapidly", "Display flashes horizontal lines or colors"],
+    "diagnostic_questions": [
+      "Does the flickering change when you adjust brightness levels?",
+      "Is 'Auto-Brightness' or 'Adaptive Brightness' turned on?"
+    ],
+    "troubleshooting_steps": [
+      "Disable 'Adaptive Brightness' or 'Auto-Brightness' in Settings.",
+      "Adjust brightness to a fixed, higher level to check if flicker stops.",
+      "Disable hardware overlays in Android developer options if active.",
+      "Restart the device to clear temporary display driver glitches."
+    ],
+    "escalation_recommendation": "If the flickering persists and displays green/purple lines, escalate for hardware repair (faulty LCD/OLED panel or flex cable)."
+  },
+  {
+    "category": "screen",
+    "issue": "Display lines on screen",
+    "symptoms": ["Permanent thin vertical or horizontal lines (green, pink, or white) across display", "Lines appear immediately when screen turns on"],
+    "diagnostic_questions": [
+      "Has the phone been dropped, sat on, or exposed to liquid recently?",
+      "Do the lines change position or color when you tap the screen?"
+    ],
+    "troubleshooting_steps": [
+      "Restart the device to rule out transient GPU glitches.",
+      "Back up all your device data immediately.",
+      "Ensure there is no pressure on the screen from a tight protective case."
+    ],
+    "escalation_recommendation": "Vertical/horizontal colored lines are almost always indicators of structural physical damage to the OLED/LCD controller or flex connector. Escalate immediately for screen assembly replacement."
+  },
+  {
+    "category": "screen",
+    "issue": "Black screen of death",
+    "symptoms": ["Screen is completely black but phone vibrates, makes sounds, or plays notifications", "Phone appears to be powered on but display is dead"],
+    "diagnostic_questions": [
+      "Does the phone vibrate or make a sound when you plug in the charger?",
+      "Has the device been exposed to water or dropped recently?"
+    ],
+    "troubleshooting_steps": [
+      "Connect the phone to a working charger and check if a boot screen appears after 15 minutes.",
+      "Perform a forced restart: Hold Power and Volume Down (Android) or press Vol Up, Vol Down, then hold Power (iPhone) for 15 seconds.",
+      "Verify if the screen turns on in a dark room to see if the backlight is functioning."
+    ],
+    "escalation_recommendation": "If the display remains black while the phone is operating (vibrating/ringing), escalate immediately for screen or internal connection replacement."
+  },
+  {
+    "category": "wi-fi",
+    "issue": "Connected to Wi-Fi but no internet",
+    "symptoms": ["Wi-Fi icon has an exclamation point or says 'No internet connection'", "Web pages fail to load despite being connected to the router"],
+    "diagnostic_questions": [
+      "Are other devices (like a laptop or another phone) connected to the same Wi-Fi experiencing the same issue?",
+      "Are you using any VPN or custom DNS configurations?"
+    ],
+    "troubleshooting_steps": [
+      "Toggle Wi-Fi off, wait 10 seconds, and turn it back on.",
+      "Restart your Wi-Fi router (unplug it for 30 seconds, then plug it back in).",
+      "Forget the Wi-Fi network in Settings and reconnect by entering the password again.",
+      "Turn off any active VPN or proxy apps, and reset Network Settings."
+    ],
+    "escalation_recommendation": "If only this phone fails to access the internet on all verified Wi-Fi networks, escalate for diagnostic verification of the Wi-Fi card."
+  },
+  {
+    "category": "wi-fi",
+    "issue": "Slow Wi-Fi speed",
+    "symptoms": ["Web pages or videos load very slowly on Wi-Fi", "Download and upload speeds are significantly lower than expected"],
+    "diagnostic_questions": [
+      "Is the slow speed occurring only in a specific room or far away from the router?",
+      "Is Bluetooth enabled? (Sometimes 2.4GHz Wi-Fi and Bluetooth interfere with each other)."
+    ],
+    "troubleshooting_steps": [
+      "Move closer to the Wi-Fi router to rule out distance/wall interference.",
+      "Temporarily turn off Bluetooth in settings to check for interference.",
+      "Switch connection to the 5GHz Wi-Fi band instead of 2.4GHz if available.",
+      "Perform a Speedtest and reset Network Settings."
+    ],
+    "escalation_recommendation": "If Wi-Fi remains slow on all networks and other devices run fast nearby, escalate to inspect internal Wi-Fi antenna connections."
+  },
+  {
+    "category": "wi-fi",
+    "issue": "Wi-Fi frequently disconnecting",
+    "symptoms": ["Wi-Fi connection drops and reconnects constantly", "Phone switches to mobile data automatically"],
+    "diagnostic_questions": [
+      "Is 'Wi-Fi Assistant' or 'Smart Network Switch' enabled in your Wi-Fi settings?",
+      "Does the disconnection happen on all Wi-Fi networks or only your home network?"
+    ],
+    "troubleshooting_steps": [
+      "Disable 'Switch to mobile data automatically' or 'Wi-Fi Assistant' in settings.",
+      "Restart the phone and your router.",
+      "Configure your Wi-Fi IP settings from DHCP to Static to test connection stability.",
+      "Update phone software to resolve Wi-Fi driver bugs."
+    ],
+    "escalation_recommendation": "If frequent drops happen on every network even after resetting network settings, escalate for internal antenna check."
+  },
+  {
+    "category": "wi-fi",
+    "issue": "Cannot turn on Wi-Fi",
+    "symptoms": ["Wi-Fi toggle switch is grayed out or turns back off automatically", "Phone is stuck on 'Turning Wi-Fi on...'"],
+    "diagnostic_questions": [
+      "Did this start occurring after a recent software update or dropped impact?"
+    ],
+    "troubleshooting_steps": [
+      "Restart the device in Safe Mode to see if a third-party app blocks Wi-Fi controls.",
+      "Perform a Reset of Network Settings under system reset options.",
+      "Perform a full system software update via cellular or computer connection."
+    ],
+    "escalation_recommendation": "A grayed-out Wi-Fi toggle is a classic indicator of a failed Wi-Fi/Bluetooth hardware chip on the motherboard. Escalate for motherboard service."
+  },
+  {
+    "category": "bluetooth",
+    "issue": "Bluetooth devices not pairing",
+    "symptoms": ["Phone cannot discover nearby Bluetooth accessories", "Pairing fails with error 'Incorrect PIN' or 'Pairing rejected'"],
+    "diagnostic_questions": [
+      "Is the Bluetooth accessory in pairing mode (usually indicated by blinking lights)?",
+      "Is the accessory already connected to another device nearby?"
+    ],
+    "troubleshooting_steps": [
+      "Turn Bluetooth off, wait 5 seconds, and turn it back on.",
+      "Ensure the accessory is in discoverable/pairing mode according to its manual.",
+      "Forget the accessory from previous devices it was paired with.",
+      "Perform a Reset Network Settings on your smartphone."
+    ],
+    "escalation_recommendation": "If the phone cannot connect to any Bluetooth device after a network reset, escalate to evaluate Wi-Fi/Bluetooth module hardware."
+  },
+  {
+    "category": "bluetooth",
+    "issue": "Bluetooth audio delay/lag",
+    "symptoms": ["Audio lags behind video playback on Bluetooth headphones", "Sound cuts out or stutters during use"],
+    "diagnostic_questions": [
+      "Does the delay happen on all media apps (like YouTube, Netflix) or only when playing games?",
+      "Are you using high-definition audio codecs (like LDAC or aptX)?"
+    ],
+    "troubleshooting_steps": [
+      "Close the media app and reopen it.",
+      "Switch Bluetooth audio codec to standard SBC or AAC in Developer Options.",
+      "Keep the phone within 2-3 feet of the headphones to eliminate signal degradation.",
+      "Forget the device and pair it again."
+    ],
+    "escalation_recommendation": "If audio lag or severe stuttering occurs constantly across all Bluetooth audio devices, escalate for bluetooth chip diagnostics."
+  },
+  {
+    "category": "bluetooth",
+    "issue": "Bluetooth connection drops frequently",
+    "symptoms": ["Smartwatch or headphones disconnect spontaneously", "Bluetooth connection cuts out when putting phone in pocket"],
+    "diagnostic_questions": [
+      "Are you carrying the phone in a pocket or bag with metal objects?",
+      "Are there many Wi-Fi networks or microwave ovens operating nearby?"
+    ],
+    "troubleshooting_steps": [
+      "Ensure battery saver is disabled, as it can throttle Bluetooth power.",
+      "Remove any metal case or metallic accessory from your phone.",
+      "Reset Bluetooth system app cache (Android: Settings > Apps > System Apps > Bluetooth > Clear Cache).",
+      "Keep devices clear of direct physical barriers."
+    ],
+    "escalation_recommendation": "If Bluetooth disconnects within short range (under 2 feet) without obstacles, escalate to inspect the internal Bluetooth antenna."
+  },
+  {
+    "category": "bluetooth",
+    "issue": "Bluetooth won't turn on",
+    "symptoms": ["Bluetooth toggle button is grayed out", "Bluetooth switcher immediately toggles back off when clicked"],
+    "diagnostic_questions": [
+      "Did this start occurring along with Wi-Fi problems?"
+    ],
+    "troubleshooting_steps": [
+      "Perform a hard restart of the phone.",
+      "Go to Settings > System > Reset Options > Reset Wi-Fi, mobile & Bluetooth.",
+      "Check if Wi-Fi also fails to turn on (both share the same motherboard chip)."
+    ],
+    "escalation_recommendation": "A grayed-out Bluetooth switcher, especially when accompanied by grayed-out Wi-Fi, indicates a physical motherboard IC failure. Escalate for hardware repair."
+  },
+  {
+    "category": "software",
+    "issue": "Software update failed",
+    "symptoms": ["Update gets stuck downloading at a specific percentage", "Installation fails with error 'Unable to verify update' or 'Installation failed'"],
+    "diagnostic_questions": [
+      "Do you have at least 6-10 GB of free storage space on your device?",
+      "Is the phone charged above 50% or connected to a power supply?"
+    ],
+    "troubleshooting_steps": [
+      "Verify storage space in Settings > Storage and delete unused apps/media.",
+      "Ensure you are connected to a stable, fast Wi-Fi connection.",
+      "Restart the device to clear temporary download caches.",
+      "Go to Settings > Storage, find the downloaded update file, delete it, and download it fresh."
+    ],
+    "escalation_recommendation": "If update files fail to verify or loop constantly, escalate for flashing via computer support software or factory restoration."
+  },
+  {
+    "category": "software",
+    "issue": "Phone stuck on boot logo",
+    "symptoms": ["Phone restarts and hangs indefinitely on the Apple or Android logo", "Device boot loops continuously"],
+    "diagnostic_questions": [
+      "Did this happen right after a system update or after installing a specific app?",
+      "Did the phone recently run out of storage space completely?"
+    ],
+    "troubleshooting_steps": [
+      "Perform a forced restart: hold Power + Volume Down for 15 seconds.",
+      "Plug the device into a charger and attempt forced restart while charging.",
+      "Boot the phone into Recovery Mode and perform a 'Wipe Cache Partition' (Android).",
+      "Connect the device to a computer to attempt system recovery using official software."
+    ],
+    "escalation_recommendation": "If a boot loop or frozen logo cannot be cleared via recovery tools, escalate immediately for hardware diagnosis (flash storage failure or CPU issues)."
+  },
+  {
+    "category": "software",
+    "issue": "Apps crashing repeatedly",
+    "symptoms": ["Apps close immediately upon opening", "Pop-up 'App has stopped working' displays frequently"],
+    "diagnostic_questions": [
+      "Does this happen with a specific application or all applications?",
+      "Are your apps and Android System Webview updated to the latest versions?"
+    ],
+    "troubleshooting_steps": [
+      "Open App Store (Google Play / iOS App Store) and install all pending updates.",
+      "Clear the crashing app's cache (Settings > Apps > Select App > Storage > Clear Cache).",
+      "Uninstall and reinstall the crashing application.",
+      "Update Android System WebView via Play Store if using an Android device."
+    ],
+    "escalation_recommendation": "If all system apps crash despite cache clearing and updates, escalate to help back up data and perform a factory reset."
+  },
+  {
+    "category": "software",
+    "issue": "System lagging and freezing",
+    "symptoms": ["Interface lag, delay when typing", "Phone freezes and does not respond for several seconds"],
+    "diagnostic_questions": [
+      "How much free storage space is left on your device?",
+      "Does the lagging occur when the phone feels warm?"
+    ],
+    "troubleshooting_steps": [
+      "Verify you have at least 15% free storage space and delete clutter.",
+      "Close heavy apps running in the background.",
+      "Restart the phone to clear temporary RAM usage.",
+      "Disable intensive widget displays and live wallpapers."
+    ],
+    "escalation_recommendation": "If severe system-wide lag occurs after clearing storage and RAM, escalate to identify software bloat or CPU throttling."
+  },
+  {
+    "category": "network",
+    "issue": "No signal or SOS only",
+    "symptoms": ["Signal bars show 'No Service' or 'SOS'", "Calls and text messages fail to send or receive"],
+    "diagnostic_questions": [
+      "Is the SIM card physically inserted and registered in settings?",
+      "Are you inside a basement, rural area, or thick concrete building?",
+      "Does the issue persist if you walk outside?"
+    ],
+    "troubleshooting_steps": [
+      "Toggle Airplane Mode on for 10 seconds and then switch it off.",
+      "Remove the SIM card tray, inspect for damage, and reinsert it securely.",
+      "Check with your mobile carrier for local service outages.",
+      "Go to Settings > Reset > Reset Network Settings."
+    ],
+    "escalation_recommendation": "If the SIM card is verified working in another phone but this phone remains on 'No Service' everywhere, escalate to inspect the baseband IC or internal cellular antenna."
+  },
+  {
+    "category": "network",
+    "issue": "SIM card not detected",
+    "symptoms": ["Phone shows 'No SIM Card' error despite physical SIM insertion", "SIM card settings are disabled in network menu"],
+    "diagnostic_questions": [
+      "Is the SIM card older or has it been cut to fit the tray?",
+      "Does the phone have an eSIM configuration option?"
+    ],
+    "troubleshooting_steps": [
+      "Eject the SIM card and wipe the gold contacts gently with a dry microfiber cloth.",
+      "Re-seat the SIM card precisely in the tray and push it completely flush.",
+      "Try another active SIM card in the phone to isolate if the SIM or the tray reader is broken.",
+      "Restart the phone."
+    ],
+    "escalation_recommendation": "If multiple functional SIM cards fail to register in the device, escalate to replace the SIM reader slot hardware."
+  },
+  {
+    "category": "network",
+    "issue": "Mobile data not working",
+    "symptoms": ["Cannot access internet without Wi-Fi", "Status bar does not show 4G, 5G, or LTE indicators"],
+    "diagnostic_questions": [
+      "Is 'Mobile Data' toggle enabled in settings?",
+      "Have you reached your cellular data limit for the month?"
+    ],
+    "troubleshooting_steps": [
+      "Ensure Mobile Data switcher is toggled on in settings.",
+      "Check your carrier account plan details to confirm data availability.",
+      "Verify APN (Access Point Name) settings match your network carrier guidelines.",
+      "Perform a Network Settings Reset."
+    ],
+    "escalation_recommendation": "If mobile data fails while cellular calls still work and network settings are reset, escalate to verify carrier APN locking or radio chip status."
+  },
+  {
+    "category": "network",
+    "issue": "Dropped phone calls",
+    "symptoms": ["Active phone calls terminate abruptly", "Call quality is choppy or cuts in and out frequently"],
+    "diagnostic_questions": [
+      "Does this drop happen only in specific locations or rooms?",
+      "Is VoLTE enabled in your cellular settings?"
+    ],
+    "troubleshooting_steps": [
+      "Toggle VoLTE / Voice over LTE on or off in cellular settings to check stability.",
+      "Move to an area with clear sight to windows or outdoors.",
+      "Update carrier settings (Settings > General > About, wait for prompt).",
+      "Reset Network Settings."
+    ],
+    "escalation_recommendation": "If phone drops every call regardless of signal strength and location, escalate for transceiver diagnostics."
+  }
+]

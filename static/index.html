@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Smartphone Support Hub - Landing Page</title>
+  <!-- Outfit Font -->
+  <link rel="stylesheet" href="/css/styles.css">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <header>
+    <a href="/index.html" class="logo">
+      <i class="fa-solid fa-robot"></i>
+      <span>MobileSupport AI</span>
+    </a>
+    <div class="nav-links">
+      <a href="/customer.html" class="nav-btn"><i class="fa-solid fa-headset"></i> Customer Portal</a>
+      <a href="/login.html" class="nav-btn"><i class="fa-solid fa-lock"></i> Admin Access</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="landing-hero">
+      <h1 class="hero-title">Intelligent Smartphone Customer Support System</h1>
+      <p class="hero-subtitle">
+        An advanced, multi-agent AI customer support platform orchestrated with LangGraph, powered by LangChain RAG, and designed for seamless text and voice troubleshooting.
+      </p>
+      
+      <div class="hero-actions">
+        <a href="/customer.html" class="btn btn-primary">
+          <i class="fa-solid fa-comments"></i> Start Support Chat
+        </a>
+        <a href="/login.html" class="btn btn-secondary">
+          <i class="fa-solid fa-gauge"></i> Admin Dashboard
+        </a>
+      </div>
+    </section>
+
+    <section class="features-grid">
+      <!-- Feature 1: AI Chat -->
+      <div class="feature-card">
+        <div class="feature-icon-box">
+          <i class="fa-solid fa-comment-dots"></i>
+        </div>
+        <h3>AI Chat Support</h3>
+        <p>
+          Engage in natural language dialogues to diagnose smartphone issues. The system remembers your session context and previous answers.
+        </p>
+      </div>
+
+      <!-- Feature 2: Voice Support -->
+      <div class="feature-card">
+        <div class="feature-icon-box">
+          <i class="fa-solid fa-microphone-lines"></i>
+        </div>
+        <h3>Voice Input & Output</h3>
+        <p>
+          Speak your issues directly into the portal. The system transcribes your voice, processes it, and reads answers back out loud dynamically.
+        </p>
+      </div>
+
+      <!-- Feature 3: Multi-Agent Graph -->
+      <div class="feature-card">
+        <div class="feature-icon-box">
+          <i class="fa-solid fa-network-wired"></i>
+        </div>
+        <h3>Multi-Agent Workflow</h3>
+        <p>
+          Powered by LangGraph. Under the hood, specialized agents (Voice, Intent, Follow-up, Troubleshooting, Escalation) coordinate the support flow.
+        </p>
+      </div>
+
+      <!-- Feature 4: RAG Search -->
+      <div class="feature-card">
+        <div class="feature-icon-box">
+          <i class="fa-solid fa-database"></i>
+        </div>
+        <h3>FAISS Knowledge RAG</h3>
+        <p>
+          Uses LangChain with FAISS vector indexing to query a rich troubleshooting database for precise, step-by-step guides.
+        </p>
+      </div>
+
+      <!-- Feature 5: Human Escalation -->
+      <div class="feature-card">
+        <div class="feature-icon-box">
+          <i class="fa-solid fa-circle-exclamation"></i>
+        </div>
+        <h3>Graceful Escalation</h3>
+        <p>
+          If the issue is unresolved or safety concerns arise, the system automatically logs a pending ticket with an AI summary in SQLite.
+        </p>
+      </div>
+
+      <!-- Feature 6: Dashboard syncing -->
+      <div class="feature-card">
+        <div class="feature-icon-box">
+          <i class="fa-solid fa-chart-simple"></i>
+        </div>
+        <h3>Admin Dashboard</h3>
+        <p>
+          Enables human support agents to view escalated ticket logs, check conversation histories, and send replies that synchronize back in real-time.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 MobileSupport AI. Built with FastAPI, LangGraph, and SQLite. Suitable for final-year portfolio presentations.</p>
+  </footer>
+</body>
+</html>

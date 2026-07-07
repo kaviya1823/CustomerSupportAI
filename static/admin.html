@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Support Dashboard - MobileSupport</title>
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Chart.js for analytics -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header>
+    <a href="/index.html" class="logo">
+      <i class="fa-solid fa-robot"></i>
+      <span>MobileSupport AI Admin</span>
+    </a>
+    
+    <div style="display: flex; align-items: center; gap: 1.5rem;">
+      <!-- Last Refreshed Polling indicator -->
+      <div class="sync-indicator">
+        <i class="fa-solid fa-arrows-rotate" id="syncIcon"></i>
+        <span id="syncText">Syncing...</span>
+        <button class="copy-btn" onclick="forceSyncQueue()" title="Manual refresh queue" aria-label="Manual refresh queue">
+          <i class="fa-solid fa-rotate"></i>
+        </button>
+      </div>
+
+      <!-- Admin Profile info box -->
+      <div class="admin-profile">
+        <div class="profile-avatar" id="profileLetter">A</div>
+        <div style="display: flex; flex-direction: column;">
+          <span style="font-weight: 600;" id="profileUsername">admin</span>
+          <span style="font-size: 0.72rem; color: var(--status-resolved); font-weight: 500;">
+            <i class="fa-solid fa-circle" style="font-size: 0.45rem;"></i> Online
+          </span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="admin-workspace">
+    <!-- Zendesk Style Navigation Sidebar -->
+    <aside class="admin-sidebar" aria-label="Workspace Navigation">
+      <nav class="admin-nav">
+        <a href="#" class="admin-nav-item active" id="nav-dashboard" onclick="switchAdminTab('dashboard')">
+          <span><i class="fa-solid fa-chart-line"></i> Dashboard</span>
+        </a>
+        <a href="#" class="admin-nav-item" id="nav-pending" onclick="switchAdminTab('pending')">
+          <span><i class="fa-solid fa-envelope"></i> Pending</span>
+          <span class="nav-count" id="count-pending">0</span>
+        </a>
+        <a href="#" class="admin-nav-item" id="nav-assigned" onclick="switchAdminTab('assigned')">
+          <span><i class="fa-solid fa-user-check"></i> Assigned</span>
+          <span class="nav-count" id="count-assigned">0</span>
+        </a>
+        <a href="#" class="admin-nav-item" id="nav-inprogress" onclick="switchAdminTab('inprogress')">
+          <span><i class="fa-solid fa-spinner"></i> In Progress</span>
+          <span class="nav-count" id="count-inprogress">0</span>
+        </a>
+        <a href="#" class="admin-nav-item" id="nav-resolved" onclick="switchAdminTab('resolved')">
+          <span><i class="fa-solid fa-circle-check"></i> Resolved</span>
+          <span class="nav-count" id="count-resolved">0</span>
+        </a>
+        <a href="#" class="admin-nav-item" id="nav-closed" onclick="switchAdminTab('closed')">
+          <span><i class="fa-solid fa-folder-closed"></i> Closed</span>
+          <span class="nav-count" id="count-closed">0</span>
+        </a>
+        <a href="#" class="admin-nav-item" id="nav-analytics" onclick="switchAdminTab('analytics')">
+          <span><i class="fa-solid fa-chart-pie"></i> Analytics</span>
+        </a>
+      </nav>
+      
+      <a href="#" class="admin-nav-item logout-btn" onclick="confirmLogout()" style="margin-top: auto; border: 1px solid rgba(239, 68, 68, 0.2);">
+        <span><i class="fa-solid fa-right-from-bracket"></i> Sign Out</span>
+      </a>
+    </aside>
+
+    <!-- Main View Workspace Panel -->
+    <main class="admin-view-pane" aria-label="Dashboard Content">
+      
+      <!-- =====================================================================
+           VIEW 1: METRICS DASHBOARD
+           ===================================================================== -->
+      <section id="view-dashboard" style="display: flex; flex-direction: column; gap: 1.5rem; width: 100%;">
+        <h2 style="font-weight: 700;">Support Overview</h2>
+        
+        <!-- Summary Cards Grid -->
+        <div class="metrics-grid">
+          <!-- Total Tickets -->
+          <div class="metric-card">
+            <div class="metric-icon blue"><i class="fa-solid fa-ticket"></i></div>
+            <div class="metric-details">
+              <span class="metric-label">Total Tickets</span>
+              <span class="metric-value" id="dashTotal">0</span>
+            </div>
+          </div>
+          <!-- Pending -->
+          <div class="metric-card pending">
+            <div class="metric-icon orange"><i class="fa-solid fa-envelope"></i></div>
+            <div class="metric-details">
+              <span class="metric-label">Pending</span>
+              <span class="metric-value" id="dashPending">0</span>
+            </div>
+          </div>
+          <!-- In Progress -->
+          <div class="metric-card inprogress">
+            <div class="metric-icon blue"><i class="fa-solid fa-spinner"></i></div>
+            <div class="metric-details">
+              <span class="metric-label">In Progress</span>
+              <span class="metric-value" id="dashInProgress">0</span>
+            </div>
+          </div>
+          <!-- Resolved -->
+          <div class="metric-card resolved">
+            <div class="metric-icon green"><i class="fa-solid fa-circle-check"></i></div>
+            <div class="metric-details">
+              <span class="metric-label">Resolved</span>
+              <span class="metric-value" id="dashResolved">0</span>
+            </div>
+          </div>
+          <!-- High Priority -->
+          <div class="metric-card high-prio">
+            <div class="metric-icon red"><i class="fa-solid fa-triangle-exclamation"></i></div>
+            <div class="metric-details">
+              <span class="metric-label">High Priority</span>
+              <span class="metric-value" id="dashHigh" style="color: var(--prio-high);">0</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="metrics-grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
+          <!-- AI Resolution rate -->
+          <div class="metric-card">
+            <div class="metric-icon green"><i class="fa-solid fa-robot"></i></div>
+            <div class="metric-details">
+              <span class="metric-label">AI Resolution Rate</span>
+              <span class="metric-value" id="dashAiRate" style="color: var(--status-resolved);">0%</span>
+            </div>
+          </div>
+          <!-- Escalation rate -->
+          <div class="metric-card">
+            <div class="metric-icon orange"><i class="fa-solid fa-right-from-bracket"></i></div>
+            <div class="metric-details">
+              <span class="metric-label">Escalation Rate</span>
+              <span class="metric-value" id="dashEscRate" style="color: var(--status-pending);">0%</span>
+            </div>
+          </div>
+          <!-- Customer Feedback average -->
+          <div class="metric-card">
+            <div class="metric-icon orange"><i class="fa-solid fa-star"></i></div>
+            <div class="metric-details">
+              <span class="metric-label">Avg Rating</span>
+              <span class="metric-value" id="dashAvgRating" style="color: #fbbf24;">5.0 / 5</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- High Priority alerts listing -->
+        <div class="table-card-wrapper" style="padding: 1.5rem; height: auto;">
+          <h3 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 1rem;"><i class="fa-solid fa-circle-exclamation" style="color: var(--prio-high);"></i> Urgent Handover Needed</h3>
+          <div id="urgentContainer">
+            <!-- Loaded dynamically -->
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           VIEW 2: TICKET QUEUE LISTS & SEARCH
+           ===================================================================== -->
+      <section id="view-queue" style="display: none; flex-direction: column; gap: 1.5rem; height: 100%; width: 100%;">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <h2 id="queueViewTitle" style="font-weight: 700;">Pending Tickets</h2>
+        </div>
+
+        <!-- Real-time dynamic search and filter headers -->
+        <div class="table-controls">
+          <div class="controls-filters">
+            <!-- Instant Search Input -->
+            <input type="text" id="searchInput" class="search-input" placeholder="Search ID, session, issues..." style="min-width: 200px; flex: 1;">
+            
+            <select id="priorityFilter" class="filter-select">
+              <option value="">All Priorities</option>
+              <option value="Low">Low</option>
+              <option value="Medium">Medium</option>
+              <option value="High">High</option>
+            </select>
+
+            <select id="categoryFilter" class="filter-select">
+              <option value="">All Categories</option>
+              <option value="battery">Battery</option>
+              <option value="charging">Charging</option>
+              <option value="camera">Camera</option>
+              <option value="screen">Screen</option>
+              <option value="wi-fi">Wi-Fi</option>
+              <option value="bluetooth">Bluetooth</option>
+              <option value="software">Software</option>
+              <option value="network">Network</option>
+            </select>
+
+            <select id="sentimentFilter" class="filter-select">
+              <option value="">All Sentiments</option>
+              <option value="Positive">Positive</option>
+              <option value="Neutral">Neutral</option>
+              <option value="Frustrated">Frustrated</option>
+              <option value="Angry">Angry</option>
+            </select>
+
+            <select id="agentFilter" class="filter-select">
+              <option value="">All Agents</option>
+              <option value="Unassigned">Unassigned</option>
+              <option value="Admin">Admin</option>
+            </select>
+          </div>
+
+          <div style="display: flex; align-items: center; gap: 0.5rem; margin-top: 0.5rem;">
+            <label for="startDate" style="font-size: 0.8rem; color: var(--text-secondary); font-weight: 600;">Date Range:</label>
+            <input type="date" id="startDate" class="filter-select" style="padding: 0.35rem;">
+            <span style="color: var(--text-tertiary);">to</span>
+            <input type="date" id="endDate" class="filter-select" style="padding: 0.35rem;">
+          </div>
+        </div>
+
+        <!-- Splitted detail/list interface -->
+        <div class="ticket-workspace">
+          
+          <!-- Left: Table list -->
+          <div class="table-card-wrapper">
+            <table class="ticket-table" id="ticketTable">
+              <thead>
+                <tr>
+                  <th>Ticket ID</th>
+                  <th>Category</th>
+                  <th>Priority</th>
+                  <th>Sentiment</th>
+                  <th>Agent</th>
+                  <th>Created</th>
+                </tr>
+              </thead>
+              <tbody id="ticketTableBody">
+                <!-- Skeletons placeholders (Shown during fetch cycles) -->
+                <tr class="skeleton-row"><td colspan="6"><div class="skeleton" style="height:100%; width:100%"></div></td></tr>
+                <tr class="skeleton-row"><td colspan="6"><div class="skeleton" style="height:100%; width:100%"></div></td></tr>
+                <tr class="skeleton-row"><td colspan="6"><div class="skeleton" style="height:100%; width:100%"></div></td></tr>
+              </tbody>
+            </table>
+            
+            <!-- Table Empty state message container -->
+            <div id="tableEmptyState" style="display: none;">
+              <!-- Loaded dynamically by admin.js -->
+            </div>
+          </div>
+
+          <!-- Right: Details side pane -->
+          <div class="detail-panel" id="ticketDetailPanel" style="display: none;">
+            <div class="detail-header">
+              <div>
+                <h3 id="detailTicketId" style="font-weight: 700; font-size: 1.15rem; color: var(--text-primary); display: inline-flex; align-items: center; gap: 0.5rem;">
+                  <span>SUP-XXXX</span>
+                </h3>
+                <button class="copy-btn" onclick="copyDetailId('detailTicketId', 'Ticket ID')" title="Copy Ticket ID" aria-label="Copy Ticket ID">
+                  <i class="fa-regular fa-copy"></i>
+                </button>
+              </div>
+              <span id="detailStatusBadge" class="badge">Status</span>
+            </div>
+
+            <!-- Scrollable metadata elements -->
+            <div class="detail-scroll-area">
+              
+              <!-- Exporter container -->
+              <div class="export-bar">
+                <button class="btn btn-secondary" onclick="exportConversationTranscript()" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;">
+                  <i class="fa-solid fa-file-arrow-down"></i> Export Transcript (.txt)
+                </button>
+              </div>
+
+              <!-- Priority and Sentiment -->
+              <div class="meta-grid">
+                <div class="detail-section">
+                  <span class="detail-label">Priority</span>
+                  <span id="detailPriority" class="badge" style="width: fit-content;">Low</span>
+                </div>
+                <div class="detail-section">
+                  <span class="detail-label">Sentiment</span>
+                  <span id="detailSentiment" class="badge" style="width: fit-content; background-color: var(--bg-accent); color: var(--text-secondary);">Neutral</span>
+                </div>
+              </div>
+
+              <!-- Category and Agent Assignee -->
+              <div class="meta-grid">
+                <div class="detail-section">
+                  <span class="detail-label">Category</span>
+                  <span id="detailCategory" style="font-weight: 600; color: var(--text-primary);">battery</span>
+                </div>
+                <div class="detail-section">
+                  <span class="detail-label">Assigned Operator</span>
+                  <span id="detailAssigned" style="font-weight: 600;">Unassigned</span>
+                </div>
+              </div>
+
+              <!-- Session ID -->
+              <div class="detail-section">
+                <span class="detail-label">Session ID</span>
+                <span style="font-family: monospace; font-size: 0.82rem; color: var(--text-secondary); word-break: break-all;">
+                  <span id="detailSessionId">uuid-value</span>
+                  <button class="copy-btn" onclick="copyDetailId('detailSessionId', 'Session ID')" title="Copy Session ID" aria-label="Copy Session ID">
+                    <i class="fa-regular fa-copy"></i>
+                  </button>
+                </span>
+              </div>
+
+              <!-- AI Summary box -->
+              <div class="detail-section">
+                <span class="detail-label">AI Issue Summary</span>
+                <div class="detail-val summary-box" id="detailSummary">
+                  Summary loading...
+                </div>
+              </div>
+
+              <!-- Chronological Event Timeline Log -->
+              <div class="detail-section">
+                <span class="detail-label">Ticket Milestones Timeline</span>
+                <div class="timeline-list" id="detailTimeline">
+                  <!-- Loaded dynamically by admin.js -->
+                </div>
+              </div>
+
+              <!-- Interactive Conversation Messages -->
+              <div class="detail-section">
+                <span class="detail-label">Transcript Timeline bubbles</span>
+                <div class="admin-chat-timeline" id="detailChatTimeline">
+                  <!-- Transcripts bubbles loaded dynamically -->
+                </div>
+              </div>
+
+              <!-- Support response input field -->
+              <div class="detail-section" style="border-top: 1px solid var(--accent-border); padding-top: 1.2rem;">
+                <span class="detail-label">Compose Human Response</span>
+                <textarea id="replyText" style="width: 100%; height: 90px; background-color: var(--bg-body); border: 1px solid var(--accent-border); border-radius: var(--border-radius-md); padding: 0.75rem; color: var(--text-primary); font-family: inherit; font-size: 0.9rem; resize: none; outline: none;" placeholder="Write message to customer here..."></textarea>
+                
+                <div style="display: flex; gap: 0.5rem; margin-top: 0.5rem;">
+                  <button class="btn btn-primary" onclick="confirmSendReply()" style="flex: 1; justify-content: center; padding: 0.6rem; font-size: 0.9rem;">
+                    <i class="fa-solid fa-paper-plane"></i> Send Reply
+                  </button>
+                  <button class="btn btn-secondary" onclick="confirmAssignToMe()" style="padding: 0.6rem; font-size: 0.9rem;">
+                    <i class="fa-solid fa-user-plus"></i> Claim Ticket
+                  </button>
+                </div>
+              </div>
+
+              <!-- Support closing/resolving parameters -->
+              <div class="detail-section" style="border-top: 1px solid var(--accent-border); padding-top: 1rem;">
+                <span class="detail-label">Change Ticket Status</span>
+                <div class="admin-actions" style="margin-top: 0.25rem;">
+                  <button class="admin-action-btn resolve-btn" onclick="confirmUpdateStatus('Resolved')" style="flex: 1;">
+                    <i class="fa-solid fa-circle-check"></i> Mark Resolved
+                  </button>
+                  <button class="admin-action-btn close-btn" onclick="confirmUpdateStatus('Closed')" style="flex: 1;">
+                    <i class="fa-solid fa-folder-closed"></i> Close Case
+                  </button>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Ticket details placeholder empty view -->
+          <div class="detail-panel" id="ticketDetailPlaceholder" style="display: flex; align-items: center; justify-content: center; text-align: center; color: var(--text-secondary); padding: 2rem;">
+            <div class="empty-state">
+              <div class="empty-state-icon"><i class="fa-solid fa-ticket-simple"></i></div>
+              <h3 class="empty-state-title">No Ticket Selected</h3>
+              <p class="empty-state-desc">Select a row from the queue listing to display AI summaries, customer histories, and timelines.</p>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           VIEW 3: PERFORMANCE ANALYTICS & CHARTS
+           ===================================================================== -->
+      <section id="view-analytics" style="display: none; flex-direction: column; gap: 1.5rem; width: 100%;">
+        <h2 style="font-weight: 700; margin-bottom: 0.25rem;">Operations Reporting</h2>
+        <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: -1rem;">Aggregated ratios and daily volumes computed from customer logs.</p>
+
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <div class="metric-icon green"><i class="fa-solid fa-circle-check"></i></div>
+            <div class="metric-details">
+              <span class="metric-label">AI Resolution Rate</span>
+              <span class="metric-value" id="analAiRate" style="color: var(--status-resolved);">0%</span>
+            </div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-icon orange"><i class="fa-solid fa-right-from-bracket"></i></div>
+            <div class="metric-details">
+              <span class="metric-label">Escalation Rate</span>
+              <span class="metric-value" id="analEscRate" style="color: var(--status-pending);">0%</span>
+            </div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-icon blue"><i class="fa-solid fa-hourglass-half"></i></div>
+            <div class="metric-details">
+              <span class="metric-label">Avg Resolution Time</span>
+              <span class="metric-value" id="analAvgTime">0m</span>
+            </div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-icon orange"><i class="fa-solid fa-star"></i></div>
+            <div class="metric-details">
+              <span class="metric-label">Average Customer Satisfaction</span>
+              <span class="metric-value" id="analAvgRating" style="color: #fbbf24;">5.0 / 5</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="analytics-layout" id="analyticsDashboardContainer">
+          <!-- Chart 1: Categories -->
+          <div class="chart-card glass-panel">
+            <div class="chart-title"><i class="fa-solid fa-tags"></i> Volumes by Category</div>
+            <div class="chart-container">
+              <canvas id="categoryChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Chart 2: Sentiments -->
+          <div class="chart-card glass-panel">
+            <div class="chart-title"><i class="fa-solid fa-face-smile"></i> Sentiment Ratios</div>
+            <div class="chart-container">
+              <canvas id="sentimentChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Chart 3: Priorities -->
+          <div class="chart-card glass-panel">
+            <div class="chart-title"><i class="fa-solid fa-triangle-exclamation"></i> Ticket Priority Distribution</div>
+            <div class="chart-container">
+              <canvas id="priorityChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Chart 4: Statuses -->
+          <div class="chart-card glass-panel">
+            <div class="chart-title"><i class="fa-solid fa-list-check"></i> Ticket Status Distribution</div>
+            <div class="chart-container">
+              <canvas id="statusChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Chart 5: Daily Volume line graph -->
+          <div class="chart-card glass-panel" style="grid-column: span 2;">
+            <div class="chart-title"><i class="fa-solid fa-chart-area"></i> Daily Volume Spikes (Last 7 Days)</div>
+            <div class="chart-container">
+              <canvas id="volumeChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Empty analytics state message -->
+        <div id="analyticsEmptyState" class="table-card-wrapper" style="display: none; align-items: center; justify-content: center; min-height: 350px;">
+          <div class="empty-state">
+            <div class="empty-state-icon"><i class="fa-solid fa-chart-line"></i></div>
+            <h3 class="empty-state-title">No Analytics Available</h3>
+            <p class="empty-state-desc">Escalate sessions and complete ratings to populate statistical dashboards.</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Custom Alert Modals Overlays -->
+  <div class="modal-overlay" id="customModal">
+    <div class="modal-card glass-panel">
+      <h2 id="modalTitle" style="font-size: 1.3rem; font-weight: 700; color: var(--text-primary);">Confirmation</h2>
+      <p id="modalBody" style="color: var(--text-secondary); font-size: 0.95rem; line-height: 1.5;">Are you sure you want to perform this action?</p>
+      <div class="modal-buttons">
+        <button id="modalConfirmBtn" class="btn btn-primary" style="padding: 0.5rem 1.5rem;">Confirm</button>
+        <button id="modalCancelBtn" class="btn btn-secondary" style="padding: 0.5rem 1.5rem;">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notification Toasts Layer -->
+  <div id="toastContainer"></div>
+
+  <!-- Modular scripts loaders -->
+  <script src="/js/utils.js"></script>
+  <script src="/js/charts.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

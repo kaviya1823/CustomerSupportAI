@@ -1,0 +1,16 @@
+fastapi
+uvicorn
+python-multipart
+pydantic
+python-dotenv
+langchain
+langchain-community
+langchain-huggingface
+google-genai
+langgraph
+faiss-cpu
+sentence-transformers
+gTTS
+SpeechRecognition
+pydub
+requests
